@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Price_Hold</fullName>
+    <active>true</active>
+    <description>A saved net unit price cannot sit below the floor unless the quote is rejected. Negotiation cannot override this.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Net_Unit_Price__c)),
+  NOT(ISBLANK(Floor_Price__c)),
+  Net_Unit_Price__c &lt; Floor_Price__c,
+  NOT(ISPICKVAL(Approval_Status__c, "Rejected"))
+)</errorConditionFormula>
+    <errorDisplayField>Net_Unit_Price__c</errorDisplayField>
+    <errorMessage>Net unit price cannot fall below the floor price. Reject the quote or raise the price.</errorMessage>
+</ValidationRule>

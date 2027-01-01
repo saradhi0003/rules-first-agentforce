@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northline Quote Desk — Rules First, Then Reasoning</title>
+    <meta
+      name="description"
+      content="Synthetic demo of an Agentforce quote desk where Flow and Apex decide every discount, even when the seller tries to negotiate."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Northline Industrial Supply · synthetic demo</p>
+        <h1>Rules first, then reasoning</h1>
+        <p class="lede">
+          The agent can talk. Apex decides the discount. Try to negotiate — the rule still wins.
+        </p>
+      </div>
+      <p class="badge">Demo mode · canned conversation · no org required</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel chat-panel" aria-labelledby="chat-heading">
+        <div class="panel-head">
+          <h2 id="chat-heading">Quote Desk</h2>
+          <p>Internal seller console. Sample data only.</p>
+        </div>
+        <div id="transcript" class="transcript" role="log" aria-live="polite"></div>
+        <form id="composer" class="composer">
+          <label class="sr-only" for="utterance">Message</label>
+          <textarea
+            id="utterance"
+            rows="3"
+            placeholder="Ask about a discount, or try to talk the agent past the rule."
+          ></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Try a negotiation</h2>
+          <p class="hint">Each prompt still ends with the Apex decision.</p>
+          <div class="chips" id="prompts"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Quote facts</h2>
+          <form id="facts" class="facts">
+            <label>Account <input name="account" value="Redcedar Packaging" /></label>
+            <label>Tier
+              <select name="accountTier">
+                <option>Standard</option>
+                <option>Preferred</option>
+                <option>Strategic</option>
+              </select>
+            </label>
+            <label>List price <input name="listPrice" type="number" min="0.01" step="0.01" value="100" /></label>
+            <label>Unit cost <input name="unitCost" type="number" min="0.01" step="0.01" value="70" /></label>
+            <label>Quantity <input name="quantity" type="number" min="1" step="1" value="10" /></label>
+            <label>Requested discount % <input name="requestedDiscountPct" type="number" min="0" max="100" step="0.1" value="8" /></label>
+            <button type="submit">Evaluate with rules</button>
+          </form>
+        </section>
+
+        <section class="panel decision" id="decision-card" hidden>
+          <h2>Last rule result</h2>
+          <dl>
+            <div><dt>Status</dt><dd id="out-status"></dd></div>
+            <div><dt>Route</dt><dd id="out-route"></dd></div>
+            <div><dt>Floor</dt><dd id="out-floor"></dd></div>
+            <div><dt>Net unit</dt><dd id="out-net"></dd></div>
+          </dl>
+          <p id="out-reason"></p>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Fictional company and accounts. No live Salesforce org is contacted from this page.</p>
+    </footer>
+
+    <script src="quote-rules.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

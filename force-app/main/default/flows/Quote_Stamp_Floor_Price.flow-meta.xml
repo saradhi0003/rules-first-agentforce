@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Stamp_Floor_Price</name>
+        <label>Stamp Floor Price</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Floor_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FloorPriceFormula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save rule: floor price is unit cost plus the policy margin. The agent never computes this.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FloorPriceFormula</name>
+        <dataType>Number</dataType>
+        <expression>{!$Record.Unit_Cost__c} * 1.08</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Quote Stamp Floor Price {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote Stamp Floor Price</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Stamp_Floor_Price</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Unit_Cost__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <object>Quote__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

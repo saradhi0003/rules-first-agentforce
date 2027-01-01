@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prices_Positive</fullName>
+    <active>true</active>
+    <description>List price and unit cost must be greater than zero.</description>
+    <errorConditionFormula>OR(
+  List_Price__c &lt;= 0,
+  Unit_Cost__c &lt;= 0
+)</errorConditionFormula>
+    <errorMessage>List price and unit cost must be greater than zero.</errorMessage>
+</ValidationRule>

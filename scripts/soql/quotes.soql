@@ -1,0 +1,4 @@
+SELECT Name, Account__r.Name, Account__r.Customer_Tier__c, Requested_Discount_Pct__c,
+    Approval_Status__c, Approval_Route__c, Floor_Price__c, Net_Unit_Price__c, Decision_Reason__c
+FROM Quote__c
+ORDER BY Name

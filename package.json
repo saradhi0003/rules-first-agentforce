@@ -1,0 +1,16 @@
+{
+  "name": "rules-first-agentforce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rules-first Agentforce quote desk for the fictional Northline Industrial Supply org.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint:agent": "node scripts/compile-agent.mjs",
+    "validate:local": "npm run lint:agent && npm test",
+    "demo": "python3 -m http.server 4173 --bind 127.0.0.1 --directory demo"
+  },
+  "devDependencies": {
+    "@sf-agentscript/agentforce": "2.20.2"
+  }
+}

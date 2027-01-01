@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Org-wide floor margin, approval ceilings, and hard discount ceiling. Apex reads this; the agent prompt does not.</description>
+    <label>Quote Policy</label>
+    <pluralLabel>Quote Policies</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

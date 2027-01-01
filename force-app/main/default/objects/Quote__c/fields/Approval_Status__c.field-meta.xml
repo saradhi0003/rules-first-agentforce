@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Status__c</fullName>
+    <description>Decision stamped by Apex through the record-triggered Flow.</description>
+    <label>Approval Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Draft</fullName><default>true</default><label>Draft</label></value>
+            <value><fullName>Auto-Approved</fullName><default>false</default><label>Auto-Approved</label></value>
+            <value><fullName>Pending Manager</fullName><default>false</default><label>Pending Manager</label></value>
+            <value><fullName>Pending Director</fullName><default>false</default><label>Pending Director</label></value>
+            <value><fullName>Pending VP</fullName><default>false</default><label>Pending VP</label></value>
+            <value><fullName>Rejected</fullName><default>false</default><label>Rejected</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
