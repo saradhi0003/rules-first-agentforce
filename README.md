@@ -1,5 +1,7 @@
 # Rules First, Then Reasoning
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 An Agentforce quote desk for the fictional Northline Industrial Supply org, where Flow, Apex, and validation rules make every discount decision and the agent only relays the result.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
