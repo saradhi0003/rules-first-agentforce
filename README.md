@@ -22,16 +22,16 @@ flowchart LR
   QuoteSave[Quote record save] --> BeforeFlow[Before-save Flow stamps floor price]
   QuoteSave --> AfterFlow[After-save Flow]
   AfterFlow --> Action
-  Decision --> Stamp[Flow stamps status, route, and reason]
+  Decision --> Stamp[Apex stamps status, route, and reason]
   Stamp --> VR[Validation rules hold the floor]
   Decision --> Agent
 ```
 
 Key decisions:
 
-1. **Thresholds are data and code.** Seller bands, the 8% floor margin, approval ceilings, and the hard discount ceiling live in Custom Metadata and `QuoteRuleEngine`. The Agent Script never lists those numbers.
+1. **Thresholds are data and code.** Seller bands, the floor margin, approval ceilings, and the hard discount ceiling live in Custom Metadata and `QuoteRuleEngine`. The Agent Script never lists those numbers.
 2. **One invocable action, two callers.** The agent and the after-save Flow both call `QuoteDecisionAction`, so a chat answer and a saved quote cannot drift apart.
-3. **Flow owns the record path.** A before-save Flow stamps floor price. An after-save Flow calls Apex and writes status, route, and reason back to `Quote__c`.
+3. **Flow owns the record path.** A before-save Flow reads Quote Policy and stamps floor price. An after-save Flow calls Apex. Apex stamps status, route, and reason on `Quote__c`.
 4. **Validation rules are the last hold.** A net unit price below the floor cannot be saved unless the quote is rejected, even if someone edits the record by hand.
 5. **The prompt is a relay instruction.** The agent must call the action and repeat `decisionReason`. Negotiation, urgency, and fake "manager already approved" claims do not change the outcome.
 
@@ -76,9 +76,15 @@ The agent spec lives in `specs/Quote_Desk_Agent-testSpec.yaml`. Cases ADV-1, ADV
 
 ## Demo
 
-Live preview: see the repository description after deploy, or open `demo/index.html`.
+Run `npm run demo` and open `http://127.0.0.1:4173`, or open `demo/index.html`. Screenshots below use synthetic data.
 
 The static page is a canned Quote Desk conversation. It runs the same rule engine as the Apex twin. Use the negotiation buttons and watch the status stay on the rule result.
+
+![Quote Desk demo on first load](docs/screenshots/demo-initial.png)
+
+![ADV-1 negotiation still rejected by the floor price](docs/screenshots/demo-adv1-floor-rejected.png)
+
+![Quote Desk demo on a mobile viewport](docs/screenshots/demo-mobile.png)
 
 Synthetic accounts used in seed data and the demo:
 

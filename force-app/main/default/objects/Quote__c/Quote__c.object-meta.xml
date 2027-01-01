@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>Synthetic B2B quote for Northline Industrial Supply. Discount decisions are stamped by Flow and Apex, never by the agent prompt.</description>
+    <description>Synthetic B2B quote for Northline Industrial Supply. Discount decisions are stamped by Apex after Flow calls the rule action, never by the agent prompt.</description>
     <enableActivities>true</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>

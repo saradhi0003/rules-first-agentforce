@@ -40,7 +40,15 @@ describe("Salesforce metadata", () => {
       "force-app/main/default/objects/Quote__c/validationRules/Floor_Price_Hold.validationRule-meta.xml",
       "force-app/main/default/permissionsets/Quote_Desk_Seller.permissionset-meta.xml",
       "force-app/main/default/permissionsets/Quote_Desk_Agent.permissionset-meta.xml",
+      "force-app/main/default/permissionsets/Quote_Desk_Approver.permissionset-meta.xml",
     ];
+    const floorFlow = fs.readFileSync(
+      path.join(root, "force-app/main/default/flows/Quote_Stamp_Floor_Price.flow-meta.xml"),
+      "utf8"
+    );
+    assert.match(floorFlow, /Quote_Policy__mdt/);
+    assert.match(floorFlow, /Floor_Margin_Pct__c/);
+    assert.doesNotMatch(floorFlow, /Unit_Cost__c\} \* 1\.08/);
     for (const rel of required) {
       assert.ok(fs.existsSync(path.join(root, rel)), rel);
     }

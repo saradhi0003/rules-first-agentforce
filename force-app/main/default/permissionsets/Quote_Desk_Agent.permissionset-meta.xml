@@ -20,7 +20,7 @@
         <enabled>true</enabled>
     </classAccesses>
     <fieldPermissions>
-        <editable>true</editable>
+        <editable>false</editable>
         <field>Account.Customer_Tier__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -81,6 +81,15 @@
         <enabled>true</enabled>
         <flow>Evaluate_Quote_Discount</flow>
     </flowAccesses>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Account</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

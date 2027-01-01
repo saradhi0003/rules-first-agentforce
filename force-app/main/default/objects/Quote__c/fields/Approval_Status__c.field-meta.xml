@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Approval_Status__c</fullName>
-    <description>Decision stamped by Apex through the record-triggered Flow.</description>
+    <description>Decision stamped by Apex after the record-triggered Flow calls the invocable action.</description>
     <label>Approval Status</label>
     <required>false</required>
     <trackHistory>true</trackHistory>

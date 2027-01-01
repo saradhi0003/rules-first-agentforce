@@ -5,7 +5,7 @@
         <name>Stamp_Floor_Price</name>
         <label>Stamp Floor Price</label>
         <locationX>176</locationX>
-        <locationY>200</locationY>
+        <locationY>320</locationY>
         <assignmentItems>
             <assignToReference>$Record.Floor_Price__c</assignToReference>
             <operator>Assign</operator>
@@ -14,22 +14,49 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Before-save rule: floor price is unit cost plus the policy margin. The agent never computes this.</description>
+    <description>Before-save rule: floor price is unit cost plus the Quote Policy margin. The agent never computes this.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>FloorMarginPct</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!Get_Quote_Policy.Floor_Margin_Pct__c}, 8)</expression>
+        <scale>2</scale>
+    </formulas>
     <formulas>
         <name>FloorPriceFormula</name>
         <dataType>Number</dataType>
-        <expression>{!$Record.Unit_Cost__c} * 1.08</expression>
+        <expression>{!$Record.Unit_Cost__c} * (1 + ({!FloorMarginPct} / 100))</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Quote Stamp Floor Price {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Quote Stamp Floor Price</label>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Quote_Policy</name>
+        <label>Get Quote Policy</label>
+        <locationX>176</locationX>
+        <locationY>200</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Stamp_Floor_Price</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Default</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Quote_Policy__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Stamp_Floor_Price</targetReference>
+            <targetReference>Get_Quote_Policy</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
