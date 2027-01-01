@@ -6,7 +6,7 @@ An Agentforce quote desk for the fictional Northline Industrial Supply org, wher
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Stack](https://img.shields.io/badge/stack-Salesforce%20DX%20%7C%20Agent%20Script%20%7C%20Apex-1e3348)](sfdx-project.json)
-[![Demo](https://img.shields.io/badge/demo-static%20preview-b85a32)](demo/index.html)
+[![Demo](https://img.shields.io/badge/demo-live-b85a32)](https://quote-desk-dbf4.apps.grok.bot)
 
 ## Problem
 
@@ -78,7 +78,9 @@ The agent spec lives in `specs/Quote_Desk_Agent-testSpec.yaml`. Cases ADV-1, ADV
 
 ## Demo
 
-Run `npm run demo` and open `http://127.0.0.1:4173`, or open `demo/index.html`. Screenshots below use synthetic data.
+Live preview: [https://quote-desk-dbf4.apps.grok.bot](https://quote-desk-dbf4.apps.grok.bot)
+
+The live page and the screenshots below use synthetic sample data. You can also run `npm run demo` and open `http://127.0.0.1:4173`, or open `demo/index.html`.
 
 The static page is a canned Quote Desk conversation. It runs the same rule engine as the Apex twin. Use the negotiation buttons and watch the status stay on the rule result.
 
