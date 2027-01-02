@@ -208,7 +208,6 @@ GitHub Actions runs `npm run lint:agent`, `npm test`, and Code Analyzer on push 
 ## Roadmap
 
 - Run Apex unit tests in a Salesforce org.
-- Record a walkthrough of the live demo.
 - Run Agentforce agent tests against a scratch org when one is available.
 - Keep deploy validate in CI for orgs that provide `SF_AUTH_URL`.
 
