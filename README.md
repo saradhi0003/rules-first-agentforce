@@ -9,6 +9,18 @@
 
 **[Try the live demo](https://quote-desk-dbf4.apps.grok.bot)** · [Quickstart](#quickstart) · [Architecture](#architecture) · [Adversarial tests](#what-the-adversarial-tests-catch) · [Contribute](CONTRIBUTING.md)
 
+## Walkthrough
+
+[![Walkthrough poster](docs/demo/walkthrough-poster.png)](https://github.com/saradhi0003/rules-first-agentforce/blob/main/docs/demo/walkthrough.mp4)
+
+Recorded from the public demo (synthetic data). It shows the Quote Desk auto-approving a standard discount, holding the floor when a larger discount is requested, refusing attempts to override the rules, and evaluating quote facts directly.
+
+**Real app: live Agentforce buyer agent on Experience Cloud**
+
+[![View Buyers walkthrough poster](docs/demo/view-buyers-poster.png)](https://github.com/saradhi0003/rules-first-agentforce/blob/main/docs/demo/view-buyers-walkthrough.mp4)
+
+Recorded from the live public Experience Cloud site https://orgfarm-70c7b7d620-dev-ed.develop.my.site.com/viewbuyers/ (fictional company, no sign-in). It shows the View Buyers homepage, a live chat with the buyer agent about rate-card pricing and an invoice question, and the Agent Evals page.
+
 [![Quote Desk demo: an approved discount, rejected below-floor requests, and a request routed to a manager](docs/screenshots/live-demo.gif)](https://quote-desk-dbf4.apps.grok.bot)
 
 The live demo is a canned Quote Desk conversation for the fictional Northline Industrial Supply company. It uses synthetic data and a JavaScript twin of the Apex rules. It does not contact a Salesforce org.
